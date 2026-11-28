@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local data
+*.db
+*.db-shm
+*.db-wal
+images/
+documents/
+fonts/
+showcase-media/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+.mtncms-dev-secret
+
+# OS
+.DS_Store
+
+# Logs
+*.log

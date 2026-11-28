@@ -1,0 +1,21 @@
+# Trusted packages allowed to run install/build scripts (pnpm blocks these by
+# default). sharp resizes uploaded images; esbuild is used by tsx.
+allowBuilds:
+    "@parcel/watcher": true
+    esbuild: true
+    sharp: true
+    unrs-resolver: true
+
+# Newly released versions pnpm would otherwise wait a day for: MtnCMS's own
+# package, so a release can be installed as soon as it's out.
+minimumReleaseAgeExclude:
+    - "@mtncms/core"
+
+# Patched versions of transitive dependencies with security advisories,
+# until the packages that bring them in update.
+overrides:
+    "dompurify@<3.4.16": "^3.4.16"
+    # One copy of the OpenTelemetry API, which keeps its state in a global
+    # that a newer minor version won't share: 1.9, which @vercel/otel's
+    # SDK packages take, where @opentelemetry/api-logs would bring 1.10.
+    "@opentelemetry/api": "~1.9.0"

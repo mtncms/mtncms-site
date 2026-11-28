@@ -1,0 +1,73 @@
+{
+    "name": "site",
+    "license": "PolyForm-Shield-1.0.0",
+    "version": "0.1.0",
+    "private": true,
+    "description": "MtnCMS: the website CMS built for ski resorts.",
+    "type": "module",
+    "scripts": {
+        "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+        "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+        "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+        "setup:site": "cross-env NODE_OPTIONS=--no-deprecation payload site:setup",
+        "showcase": "cross-env-shell MTNCMS_SHOWCASE=true DATABASE_URL=postgres://mtncms:mtncms@127.0.0.1:5433/mtncms_showcase MEDIA_DIR=showcase-media NODE_OPTIONS=--no-deprecation \"mtncms db:sync && payload site:showcase && next dev\"",
+        "showcase:reset": "cross-env DATABASE_URL=postgres://mtncms:mtncms@127.0.0.1:5433/mtncms_showcase mtncms db:reset",
+        "vercel-build": "pnpm setup:site && pnpm build",
+        "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+        "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+        "generate:types": "cross-env MTNMANAGER_DOMAIN=https://demo.mtnmanager.com MTNCMS_SHOWCASE= NODE_OPTIONS=--no-deprecation payload generate:types",
+        "typecheck": "tsc --noEmit",
+        "migrate:create": "mtncms migrate:create",
+        "migrate:test": "mtncms migrate:test",
+        "migrate:check": "mtncms migrate:check",
+        "db:sync": "mtncms db:sync",
+        "db:reset": "mtncms db:reset"
+    },
+    "dependencies": {
+        "@mtncms/core": "^0.1.0",
+        "@opentelemetry/api": "~1.9.1",
+        "@opentelemetry/api-logs": "^0.223.1",
+        "@opentelemetry/exporter-logs-otlp-http": "^0.223.1",
+        "@opentelemetry/instrumentation": "^0.223.1",
+        "@opentelemetry/instrumentation-pg": "^0.76.0",
+        "@opentelemetry/instrumentation-pino": "^0.69.0",
+        "@opentelemetry/resources": "^2.12.1",
+        "@opentelemetry/sdk-logs": "^0.223.1",
+        "@opentelemetry/sdk-metrics": "^2.12.1",
+        "@opentelemetry/sdk-trace-base": "^2.12.0",
+        "@payloadcms/db-postgres": "4.0.0-beta.12",
+        "@payloadcms/live-preview-react": "4.0.0-beta.12",
+        "@payloadcms/next": "4.0.0-beta.12",
+        "@payloadcms/plugin-redirects": "4.0.0-beta.12",
+        "@payloadcms/plugin-seo": "4.0.0-beta.12",
+        "@payloadcms/richtext-lexical": "4.0.0-beta.12",
+        "@payloadcms/storage-s3": "4.0.0-beta.12",
+        "@payloadcms/storage-vercel-blob": "4.0.0-beta.12",
+        "@payloadcms/transformer-sharp": "4.0.0-beta.12",
+        "@payloadcms/ui": "4.0.0-beta.12",
+        "@vercel/otel": "^2.3.0",
+        "cross-env": "^10.1.0",
+        "graphql": "^16.15.0",
+        "next": "16.4.6",
+        "payload": "4.0.0-beta.12",
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.6",
+        "@types/react": "19.3.0",
+        "@types/react-dom": "19.3.0",
+        "typescript": "6.0.3"
+    },
+    "engines": {
+        "node": ">=24.22.1"
+    },
+    "browserslist": [
+        "chrome >= 111",
+        "edge >= 111",
+        "firefox >= 121",
+        "safari >= 16.4",
+        "ios_saf >= 16.4"
+    ],
+    "packageManager": "pnpm@11.9.0"
+}
