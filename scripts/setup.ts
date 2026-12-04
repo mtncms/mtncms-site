@@ -19,6 +19,7 @@ import { strictObject, type Migration } from "payload";
 import { defineCLICommand } from "payload/cli";
 
 import { migrations } from "../src/migrations/postgres";
+import { vercelStorageProblem } from "../src/storage";
 
 export const setupCommand = defineCLICommand({
     description:
@@ -33,6 +34,13 @@ export const setupCommand = defineCLICommand({
                 "MtnCMS: a preview deployment, so the database is left as it is. With a database per preview, set MTNCMS_SETUP_PREVIEWS=true."
             );
             return 0;
+        }
+        // Before the starter site is created: its images would be lost, and
+        // it's only created once.
+        const problem = vercelStorageProblem();
+        if (problem) {
+            console.error(problem);
+            return 1;
         }
         const payload = await getPayload({ disableOnInit: true });
         // (Payload types a migration's arguments as `unknown`.)

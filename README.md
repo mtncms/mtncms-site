@@ -1,10 +1,10 @@
 # MtnCMS site
 
-A ski resort website built on [MtnCMS](https://github.com/mtncms/core) (Payload and Next.js) and connected to [MtnManager](https://mtnmanager.com). Live data such as lifts, runs, snow, and hours come from MtnManager. The site holds the editorial content around it. It also runs without MtnManager.
+A ski resort website built on [MtnCMS](https://github.com/mtncms/mtncms-core) (Payload and Next.js) and connected to [MtnManager](https://mtnmanager.com). Live data such as lifts, runs, snow, and hours come from MtnManager. The site holds the editorial content around it. It also runs without MtnManager.
 
 You can deploy it as it is, or fork it and make it your own while still taking each new MtnCMS release.
 
-> **Beta.** MtnCMS is new and built on the Payload 4 beta, so expect changes between releases. Each release's [changelog](https://github.com/mtncms/core/blob/main/CHANGELOG.md) says what a site needs to do when it upgrades.
+> **Beta.** MtnCMS is new and built on the Payload 4 beta, so expect changes between releases. Each release's [changelog](https://github.com/mtncms/mtncms-core/blob/main/CHANGELOG.md) says what a site needs to do when it upgrades.
 
 - [Try it locally](#try-it-locally)
 - [Deploy to Vercel](#deploy-to-vercel)
@@ -59,11 +59,11 @@ The showcase has its own database (`mtncms_showcase`, on the local Postgres) and
 
 ## Deploy to Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmtncms%2Fsite&project-name=mtncms&repository-name=my-resort&env=PAYLOAD_SECRET%2CMTNMANAGER_DOMAIN&envDefaults=%7B%22MTNMANAGER_DOMAIN%22%3A%22https%3A%2F%2Fdemo.mtnmanager.com%22%7D&envDescription=PAYLOAD_SECRET%3A%20a%20long%20random%20string%20%28openssl%20rand%20-hex%2032%29.%20MTNMANAGER_DOMAIN%3A%20your%20resort%27s%20MtnManager%20address%2C%20or%20none.&envLink=https%3A%2F%2Fgithub.com%2Fmtncms%2Fsite%23deploy-to-vercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%5D)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmtncms%2Fmtncms-site&project-name=mtncms&repository-name=my-resort&env=PAYLOAD_SECRET%2CMTNMANAGER_DOMAIN&envDefaults=%7B%22MTNMANAGER_DOMAIN%22%3A%22https%3A%2F%2Fdemo.mtnmanager.com%22%7D&envDescription=PAYLOAD_SECRET%3A%20a%20long%20random%20string%20%28openssl%20rand%20-hex%2032%29.%20MTNMANAGER_DOMAIN%3A%20your%20resort%27s%20MtnManager%20address%2C%20or%20none.&envLink=https%3A%2F%2Fgithub.com%2Fmtncms%2Fmtncms-site%23deploy-to-vercel&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%2C%22access%22%3A%22public%22%7D%5D)
 
 1. Click **Deploy with Vercel**. It copies this repository into a new one of yours, creates a Vercel project, and connects a Neon Postgres database and a public Vercel Blob store for uploads.
 
-    > To keep taking MtnCMS releases, create your repository as described in [Your site and upgrading](#your-site-and-upgrading) first, then import it in Vercel, connect Neon and a Blob store under the project's **Storage** tab, and set the two settings below.
+    > To keep taking MtnCMS releases, create your repository as described in [Your site and upgrading](#your-site-and-upgrading) first, then import it in Vercel, connect Neon and a public Blob store under the project's **Storage** tab, and set the two settings below.
 
 2. Fill in the two settings it asks for:
     - `PAYLOAD_SECRET`: a long random string, e.g. from `openssl rand -hex 32`. Changing it later signs everyone out.
@@ -152,7 +152,7 @@ Set these in `.env` locally, in **Environment Variables** on Vercel, or in your 
 | `MTNMANAGER_DOMAIN`                                | Your resort's MtnManager address. Empty or `none` for a site without MtnManager.                                                             |
 | `DATABASE_URL`                                     | `postgres://…`. Required. See [Databases](#databases).                                                                                       |
 | `MEDIA_DIR`                                        | Where uploads go on disk. Defaults to `images`, `documents` and `fonts` in the working folder.                                               |
-| `BLOB_READ_WRITE_TOKEN`, `S3_*`                    | Store uploads in Vercel Blob or an S3-compatible bucket. See [File storage](#file-storage).                                                  |
+| `BLOB_STORE_ID`, `S3_*`                            | Store uploads in Vercel Blob or an S3-compatible bucket. See [File storage](#file-storage).                                                  |
 | `MTNMANAGER_CLIENT_ID`, `MTNMANAGER_CLIENT_SECRET` | Lets staff sign in with MtnManager. See below.                                                                                               |
 | `MTNCMS_PASSWORD_SIGN_IN`                          | `false` to allow only MtnManager sign-in.                                                                                                    |
 | `MTNMANAGER_WEBHOOKS`                              | `false` if MtnManager doesn't send the site webhooks. See [Caching](#caching).                                                               |
@@ -168,7 +168,7 @@ Set these in `.env` locally, in **Environment Variables** on Vercel, or in your 
 To take future MtnCMS releases, start your repository from a clone of this one, so it keeps its history. (GitHub's "Use this template" starts a new history, which can't merge releases.)
 
 ```bash
-git clone https://github.com/mtncms/site.git my-resort
+git clone https://github.com/mtncms/mtncms-site.git my-resort
 cd my-resort
 git remote rename origin upstream
 git remote add origin <your repository>
@@ -179,7 +179,7 @@ Then make it your own: the theme and custom CSS (in Site settings, or a styleshe
 
 ### Upgrading
 
-Each MtnCMS release is a commit here, tagged with its version. First read its entry in [the CHANGELOG](https://github.com/mtncms/core/blob/main/CHANGELOG.md). Then merge the tag, keeping your own migrations:
+Each MtnCMS release is a commit here, tagged with its version. First read its entry in [the CHANGELOG](https://github.com/mtncms/mtncms-core/blob/main/CHANGELOG.md). Then merge the tag, keeping your own migrations:
 
 ```bash
 git fetch upstream --tags
@@ -195,7 +195,7 @@ git commit
 
 If the changelog lists a **data move**, call it in the new migration as it shows. Without it the migration would drop that data, so the site refuses to start until it has run.
 
-If your site doesn't track mtncms/site, upgrade the package on its own (`pnpm add @mtncms/core@latest`) and follow the same steps from `pnpm install`.
+If your site doesn't track mtncms/mtncms-site, upgrade the package on its own (`pnpm add @mtncms/core@latest`) and follow the same steps from `pnpm install`.
 
 ## Databases
 
@@ -224,7 +224,7 @@ If the local database gets out of step with the code, `pnpm db:reset` starts it 
 
 Uploaded images, files (Documents) and fonts are stored on disk by default, in `images`, `documents` and `fonts`, or under `MEDIA_DIR`. That's fine on a server with a lasting disk. Serverless hosts and most containers lose files written to disk, so use a bucket there:
 
-- **Vercel Blob**: connect a Blob store to the Vercel project, which sets `BLOB_READ_WRITE_TOKEN`. Files are served from the store's CDN, and editors' uploads go straight to the store, so they aren't held to Vercel's 4.5 MB request limit.
+- **Vercel Blob**: connect a public Blob store to the Vercel project, which sets `BLOB_STORE_ID`, and redeploy. The site signs in to it with the project's OIDC token, so it needs no read-write token. Files are served from the store's CDN, and editors' uploads go straight to the store, so they aren't held to Vercel's 4.5 MB request limit.
 - **S3-compatible** (AWS S3, Cloudflare R2, etc): set `S3_BUCKET`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`, plus `S3_REGION` for AWS or `S3_ENDPOINT` for the others (for R2, `https://<account id>.r2.cloudflarestorage.com`).
     - Files are served through the site, so the bucket can stay private. To serve them from the bucket's public address or a CDN, set `S3_PUBLIC_URL`; the bucket must then allow public reads.
     - Editors' uploads go straight from the browser to the bucket, so its **CORS settings must allow `PUT`** from the site's domain, with the `Content-Type`, `Content-Length` and `If-None-Match` headers. Otherwise uploads fail in the admin.

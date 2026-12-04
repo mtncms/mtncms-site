@@ -1,7 +1,7 @@
 {
     "name": "site",
     "license": "PolyForm-Shield-1.0.0",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "private": true,
     "description": "MtnCMS: the website CMS built for ski resorts.",
     "type": "module",
@@ -24,7 +24,7 @@
         "db:reset": "mtncms db:reset"
     },
     "dependencies": {
-        "@mtncms/core": "^0.1.0",
+        "@mtncms/core": "^0.1.1",
         "@opentelemetry/api": "~1.9.1",
         "@opentelemetry/api-logs": "^0.223.1",
         "@opentelemetry/exporter-logs-otlp-http": "^0.223.1",
@@ -38,11 +38,11 @@
         "@payloadcms/db-postgres": "4.0.0-beta.12",
         "@payloadcms/live-preview-react": "4.0.0-beta.12",
         "@payloadcms/next": "4.0.0-beta.12",
+        "@payloadcms/plugin-cloud-storage": "4.0.0-beta.12",
         "@payloadcms/plugin-redirects": "4.0.0-beta.12",
         "@payloadcms/plugin-seo": "4.0.0-beta.12",
         "@payloadcms/richtext-lexical": "4.0.0-beta.12",
         "@payloadcms/storage-s3": "4.0.0-beta.12",
-        "@payloadcms/storage-vercel-blob": "4.0.0-beta.12",
         "@payloadcms/transformer-sharp": "4.0.0-beta.12",
         "@payloadcms/ui": "4.0.0-beta.12",
         "@vercel/otel": "^2.3.0",

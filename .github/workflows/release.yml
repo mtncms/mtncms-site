@@ -9,7 +9,7 @@ on:
 jobs:
     build-test:
         name: Build & Test
-        if: github.repository == 'mtncms/site'
+        if: github.repository == 'mtncms/mtncms-site'
         uses: ./.github/workflows/ci.yml
 
     github-release:
@@ -23,7 +23,7 @@ jobs:
             # in @mtncms/core's changelog, on its release of the same version.
             - name: Release notes
               run: |
-                  echo "Built on @mtncms/core ${GITHUB_REF_NAME}. See [its release](https://github.com/mtncms/core/releases/tag/${GITHUB_REF_NAME}) for what's new and what a site needs to do when it upgrades." > "$RUNNER_TEMP/notes.md"
+                  echo "Built on @mtncms/core ${GITHUB_REF_NAME}. See [its release](https://github.com/mtncms/mtncms-core/releases/tag/${GITHUB_REF_NAME}) for what's new and what a site needs to do when it upgrades." > "$RUNNER_TEMP/notes.md"
 
             - name: Create release
               uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
