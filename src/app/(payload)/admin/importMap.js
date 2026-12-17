@@ -1,4 +1,8 @@
+/* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
+/* DO NOT MODIFY IT BECAUSE IT COULD BE REWRITTEN AT ANY TIME. */
+
 import { NullField as NullField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchyButton as HierarchyButton_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { OldAddressRedirectField as OldAddressRedirectField_13550929e45a6149397b26287b09b40f } from '@mtncms/core/client'
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -50,7 +54,7 @@ import { SignInButton as SignInButton_13550929e45a6149397b26287b09b40f } from '@
 import { HideForgotPassword as HideForgotPassword_13550929e45a6149397b26287b09b40f } from '@mtncms/core/client'
 import { ConnectSource as ConnectSource_16a72f21abdffc136be63e5c9c24de9d } from '@mtncms/core/admin'
 import { AdminTheme as AdminTheme_13550929e45a6149397b26287b09b40f } from '@mtncms/core/client'
-import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { CollectionIcon as CollectionIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -65,6 +69,7 @@ import { UploadDropzoneCollectionsField as UploadDropzoneCollectionsField_3817bf
 /** @type import('payload').ImportMap */
 export const importMap = {
   "@payloadcms/ui#NullField": NullField_3817bf644402e67bfe6577f60ef982de,
+  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchyButton": HierarchyButton_ab83ff7e88da8d3530831f296ec4756a,
   "@mtncms/core/client#OldAddressRedirectField": OldAddressRedirectField_13550929e45a6149397b26287b09b40f,
   "@payloadcms/plugin-seo/client#OverviewComponent": OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
@@ -116,7 +121,7 @@ export const importMap = {
   "@mtncms/core/client#HideForgotPassword": HideForgotPassword_13550929e45a6149397b26287b09b40f,
   "@mtncms/core/admin#ConnectSource": ConnectSource_16a72f21abdffc136be63e5c9c24de9d,
   "@mtncms/core/client#AdminTheme": AdminTheme_13550929e45a6149397b26287b09b40f,
-  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
+  "@payloadcms/ui#CollectionIcon": CollectionIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,

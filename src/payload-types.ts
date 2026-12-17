@@ -139,17 +139,17 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_D2C725E0".
+ * via the `definition` "LexicalNodes_AA616555".
  */
-export type LexicalNodes_D2C725E0 =
+export type LexicalNodes_AA616555 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_D2C725E0>
+  | SerializedParagraphNode<LexicalNodes_AA616555>
   | SerializedBlockNode<ButtonsBlock>
   | SerializedHorizontalRuleNode
   | SerializedUploadNode<'images'>
-  | SerializedQuoteNode<LexicalNodes_D2C725E0>
+  | SerializedQuoteNode<LexicalNodes_AA616555>
   | SerializedRelationshipNode<
       | 'pages'
       | 'news'
@@ -163,11 +163,11 @@ export type LexicalNodes_D2C725E0 =
       | 'payload-preferences'
       | 'payload-migrations'
     >
-  | SerializedAutoLinkNode<LexicalNodes_D2C725E0, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_D2C725E0, LexicalLinkFields>
-  | SerializedListNode<LexicalNodes_D2C725E0>
-  | SerializedListItemNode<LexicalNodes_D2C725E0>
-  | SerializedHeadingNode<LexicalNodes_D2C725E0>;
+  | SerializedAutoLinkNode<LexicalNodes_AA616555, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_AA616555, LexicalLinkFields>
+  | SerializedListNode<LexicalNodes_AA616555>
+  | SerializedListItemNode<LexicalNodes_AA616555>
+  | SerializedHeadingNode<LexicalNodes_AA616555>;
 
 export interface Config {
   auth: {
@@ -227,7 +227,11 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    folders: {
+      _h_contents: 'folders' | 'images' | 'documents';
+    };
+  };
   collectionsSelect: {
     folders: FoldersSelect<false> | FoldersSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
@@ -535,6 +539,71 @@ export interface Folder {
   createdAt: string;
   _h_slugPath?: string | null;
   _h_titlePath?: string | null;
+  _h_contents?: {
+    docs?: (
+      | {
+          relationTo?: 'folders';
+          value: number | Folder;
+        }
+      | {
+          relationTo?: 'images';
+          value: number | Image;
+        }
+      | {
+          relationTo?: 'documents';
+          value: number | Document;
+        }
+    )[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "documents".
+ */
+export interface Document {
+  id: number;
+  /**
+   * Leave empty to use the file's name.
+   */
+  title: string;
+  _h_folders?: (number | null) | Folder;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  resort?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+    _stored?: boolean | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -575,15 +644,9 @@ export interface User {
         refreshedAt?: string | null;
         label?: string | null;
         type?: string | null;
-        metadata?:
-          | {
-              [k: string]: unknown;
-            }
-          | unknown[]
-          | string
-          | number
-          | boolean
-          | null;
+        metadata?: {
+          [k: string]: unknown;
+        } | null;
       }[]
     | null;
   password?: string | null;
@@ -725,7 +788,7 @@ export interface News {
   author?: string | null;
   excerpt?: string | null;
   image?: (number | null) | Image;
-  content: LexicalRichText<LexicalNodes_D2C725E0>;
+  content: LexicalRichText<LexicalNodes_AA616555>;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -759,15 +822,238 @@ export interface Event {
    */
   slug: string;
   redirectOldAddress?: boolean | null;
-  startsAt: string;
-  endsAt?: string | null;
   allDay?: boolean | null;
-  category?: ('competition' | 'music' | 'family' | 'clinic' | 'food' | 'community' | 'other') | null;
+  repeats?: boolean | null;
+  startsAt?: string | null;
+  endsAt?: string | null;
+  repeat?: {
+    frequency?: ('weekly' | 'monthly') | null;
+    week?: ('first' | 'second' | 'third' | 'fourth' | 'last') | null;
+    weekdays?: ('monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday')[] | null;
+    startTime?:
+      | (
+          | '00:00'
+          | '00:15'
+          | '00:30'
+          | '00:45'
+          | '01:00'
+          | '01:15'
+          | '01:30'
+          | '01:45'
+          | '02:00'
+          | '02:15'
+          | '02:30'
+          | '02:45'
+          | '03:00'
+          | '03:15'
+          | '03:30'
+          | '03:45'
+          | '04:00'
+          | '04:15'
+          | '04:30'
+          | '04:45'
+          | '05:00'
+          | '05:15'
+          | '05:30'
+          | '05:45'
+          | '06:00'
+          | '06:15'
+          | '06:30'
+          | '06:45'
+          | '07:00'
+          | '07:15'
+          | '07:30'
+          | '07:45'
+          | '08:00'
+          | '08:15'
+          | '08:30'
+          | '08:45'
+          | '09:00'
+          | '09:15'
+          | '09:30'
+          | '09:45'
+          | '10:00'
+          | '10:15'
+          | '10:30'
+          | '10:45'
+          | '11:00'
+          | '11:15'
+          | '11:30'
+          | '11:45'
+          | '12:00'
+          | '12:15'
+          | '12:30'
+          | '12:45'
+          | '13:00'
+          | '13:15'
+          | '13:30'
+          | '13:45'
+          | '14:00'
+          | '14:15'
+          | '14:30'
+          | '14:45'
+          | '15:00'
+          | '15:15'
+          | '15:30'
+          | '15:45'
+          | '16:00'
+          | '16:15'
+          | '16:30'
+          | '16:45'
+          | '17:00'
+          | '17:15'
+          | '17:30'
+          | '17:45'
+          | '18:00'
+          | '18:15'
+          | '18:30'
+          | '18:45'
+          | '19:00'
+          | '19:15'
+          | '19:30'
+          | '19:45'
+          | '20:00'
+          | '20:15'
+          | '20:30'
+          | '20:45'
+          | '21:00'
+          | '21:15'
+          | '21:30'
+          | '21:45'
+          | '22:00'
+          | '22:15'
+          | '22:30'
+          | '22:45'
+          | '23:00'
+          | '23:15'
+          | '23:30'
+          | '23:45'
+        )
+      | null;
+    /**
+     * Before the start for one that ends the next day.
+     */
+    endTime?:
+      | (
+          | '00:00'
+          | '00:15'
+          | '00:30'
+          | '00:45'
+          | '01:00'
+          | '01:15'
+          | '01:30'
+          | '01:45'
+          | '02:00'
+          | '02:15'
+          | '02:30'
+          | '02:45'
+          | '03:00'
+          | '03:15'
+          | '03:30'
+          | '03:45'
+          | '04:00'
+          | '04:15'
+          | '04:30'
+          | '04:45'
+          | '05:00'
+          | '05:15'
+          | '05:30'
+          | '05:45'
+          | '06:00'
+          | '06:15'
+          | '06:30'
+          | '06:45'
+          | '07:00'
+          | '07:15'
+          | '07:30'
+          | '07:45'
+          | '08:00'
+          | '08:15'
+          | '08:30'
+          | '08:45'
+          | '09:00'
+          | '09:15'
+          | '09:30'
+          | '09:45'
+          | '10:00'
+          | '10:15'
+          | '10:30'
+          | '10:45'
+          | '11:00'
+          | '11:15'
+          | '11:30'
+          | '11:45'
+          | '12:00'
+          | '12:15'
+          | '12:30'
+          | '12:45'
+          | '13:00'
+          | '13:15'
+          | '13:30'
+          | '13:45'
+          | '14:00'
+          | '14:15'
+          | '14:30'
+          | '14:45'
+          | '15:00'
+          | '15:15'
+          | '15:30'
+          | '15:45'
+          | '16:00'
+          | '16:15'
+          | '16:30'
+          | '16:45'
+          | '17:00'
+          | '17:15'
+          | '17:30'
+          | '17:45'
+          | '18:00'
+          | '18:15'
+          | '18:30'
+          | '18:45'
+          | '19:00'
+          | '19:15'
+          | '19:30'
+          | '19:45'
+          | '20:00'
+          | '20:15'
+          | '20:30'
+          | '20:45'
+          | '21:00'
+          | '21:15'
+          | '21:30'
+          | '21:45'
+          | '22:00'
+          | '22:15'
+          | '22:30'
+          | '22:45'
+          | '23:00'
+          | '23:15'
+          | '23:30'
+          | '23:45'
+        )
+      | null;
+    from?: string | null;
+    /**
+     * Leave empty to keep repeating.
+     */
+    until?: string | null;
+    /**
+     * Days it doesn't happen, e.g. a holiday.
+     */
+    skip?:
+      | {
+          date: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  category?: ('competition' | 'music' | 'family' | 'clinic' | 'food' | 'community' | 'promotion' | 'other') | null;
   amenity?: (number | null) | Amenity;
   location?: string | null;
   summary?: string | null;
   image?: (number | null) | Image;
-  content?: LexicalRichText<LexicalNodes_D2C725E0> | null;
+  content?: LexicalRichText<LexicalNodes_AA616555> | null;
   link?: {
     label?: string | null;
     type?: ('reference' | 'custom') | null;
@@ -844,7 +1130,10 @@ export interface Amenity {
    * Leave empty to use the photo from MtnManager.
    */
   image?: (number | null) | Image;
-  content?: LexicalRichText<LexicalNodes_D2C725E0> | null;
+  content?: LexicalRichText<LexicalNodes_AA616555> | null;
+  /**
+   * Leave the link empty to use the amenity's booking link from MtnManager, with this text in place of Book now.
+   */
   link?: {
     label?: string | null;
     type?: ('reference' | 'custom') | null;
@@ -877,13 +1166,6 @@ export interface Amenity {
           relationTo: 'documents';
           value: number | Document;
         } | null);
-    url?: string | null;
-  };
-  booking?: {
-    engine?: ('cloudbeds' | 'mews' | 'synxis' | 'custom') | null;
-    /**
-     * The booking page's address, e.g. https://hotels.cloudbeds.com/reservation/AbC123. For another engine, a link with Google Hotel Ads' variables where the stay goes: (CHECKINYEAR), (CHECKINMONTH), (CHECKINDAY), (LENGTH) or the check-out date's, and (NUM-ADULTS) with (NUM-CHILDREN), or (NUM-GUESTS). Your engine's Google hotel links use the same ones.
-     */
     url?: string | null;
   };
   showHours?: boolean | null;
@@ -974,7 +1256,7 @@ export interface Program {
    */
   pricesVary?: boolean | null;
   priceNote?: string | null;
-  content?: LexicalRichText<LexicalNodes_D2C725E0> | null;
+  content?: LexicalRichText<LexicalNodes_AA616555> | null;
   /**
    * The label defaults to Book now.
    */
@@ -1067,7 +1349,7 @@ export interface Job {
    * Shown in job lists.
    */
   summary?: string | null;
-  content: LexicalRichText<LexicalNodes_D2C725E0>;
+  content: LexicalRichText<LexicalNodes_AA616555>;
   /**
    * Your application form, or mailto:jobs@yourresort.com.
    */
@@ -1095,53 +1377,6 @@ export interface Job {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "documents".
- */
-export interface Document {
-  id: number;
-  /**
-   * Leave empty to use the file's name.
-   */
-  title: string;
-  _h_folders?: (number | null) | Folder;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  resort?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  _stored?: boolean | null;
-  _transforms?: UploadTransforms;
-  original?: {
-    filename?: string | null;
-    url?: string | null;
-    mimeType?: string | null;
-    filesize?: number | null;
-    width?: number | null;
-    height?: number | null;
-    prefix?: string | null;
-    _objectKey?: string | null;
-    _stored?: boolean | null;
-  };
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CardsBlock".
  */
 export interface CardsBlock {
@@ -1149,7 +1384,7 @@ export interface CardsBlock {
     image?: (number | null) | Image;
     badge?: string | null;
     title: string;
-    content?: LexicalRichText<LexicalNodes_D2C725E0> | null;
+    content?: LexicalRichText<LexicalNodes_AA616555> | null;
     /**
      * Optional
      */
@@ -1355,7 +1590,7 @@ export interface FaqBlock {
   items?:
     | {
         question: string;
-        answer: LexicalRichText<LexicalNodes_D2C725E0>;
+        answer: LexicalRichText<LexicalNodes_AA616555>;
         id?: string | null;
       }[]
     | null;
@@ -1520,7 +1755,7 @@ export interface QuickLinksBlock {
  * via the `definition` "ContentBlock".
  */
 export interface ContentBlock {
-  richText: LexicalRichText<LexicalNodes_D2C725E0>;
+  richText: LexicalRichText<LexicalNodes_AA616555>;
   tone?:
     | (
         | 'default'
@@ -1692,7 +1927,7 @@ export interface HotelBookingBlock {
   image?: (number | null) | Image;
   imageHeight?: ('short' | 'tall') | null;
   /**
-   * The hotel to book. Its booking engine is set on the amenity, under Hotel booking.
+   * The hotel to book, from its booking link in the resort's live data. Shows nothing while it has none.
    */
   amenity: number | Amenity;
   tone?:
@@ -1928,6 +2163,7 @@ export interface MtnHoursBlock {
   showRegularHours?: boolean | null;
   showCalendar?: boolean | null;
   showCalendarEvents?: boolean | null;
+  showLiftHours?: boolean | null;
   showAmenityHours?: boolean | null;
   /**
    * Which amenities' hours to show, in this order. Leave empty to show every one that keeps hours.
@@ -2056,7 +2292,7 @@ export interface MtnHighlightsBlock {
          * Leave empty to use the photos from MtnManager.
          */
         image?: (number | null) | Image;
-        content?: LexicalRichText<LexicalNodes_D2C725E0> | null;
+        content?: LexicalRichText<LexicalNodes_AA616555> | null;
         cardTone?:
           | (
               | 'none'
@@ -2147,9 +2383,9 @@ export interface NewsFeedBlock {
 export interface EventsListBlock {
   heading?: string | null;
   /**
-   * Leave empty to show every category.
+   * Leave empty to show every type.
    */
-  category?: ('competition' | 'music' | 'family' | 'clinic' | 'food' | 'community' | 'other') | null;
+  categories?: ('competition' | 'music' | 'family' | 'clinic' | 'food' | 'community' | 'promotion' | 'other')[] | null;
   limit: number;
   tone?:
     | (
@@ -3145,6 +3381,8 @@ export interface PayloadUploadSession {
   completedAt?: string | null;
   cancelledAt?: string | null;
   cleanupCompletedAt?: string | null;
+  stagingCleanupDueAt?: string | null;
+  stagingCleanupAttempts?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -3290,6 +3528,7 @@ export interface FoldersSelect<T extends boolean = true> {
   createdAt?: T;
   _h_slugPath?: T;
   _h_titlePath?: T;
+  _h_contents?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -3349,9 +3588,27 @@ export interface EventsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   redirectOldAddress?: T;
+  allDay?: T;
+  repeats?: T;
   startsAt?: T;
   endsAt?: T;
-  allDay?: T;
+  repeat?:
+    | T
+    | {
+        frequency?: T;
+        week?: T;
+        weekdays?: T;
+        startTime?: T;
+        endTime?: T;
+        from?: T;
+        until?: T;
+        skip?:
+          | T
+          | {
+              date?: T;
+              id?: T;
+            };
+      };
   category?: T;
   amenity?: T;
   location?: T;
@@ -3398,12 +3655,6 @@ export interface AmenitiesSelect<T extends boolean = true> {
         label?: T;
         type?: T;
         reference?: T;
-        url?: T;
-      };
-  booking?:
-    | T
-    | {
-        engine?: T;
         url?: T;
       };
   showHours?: T;
@@ -4003,6 +4254,8 @@ export interface PayloadUploadSessionsSelect<T extends boolean = true> {
   completedAt?: T;
   cancelledAt?: T;
   cleanupCompletedAt?: T;
+  stagingCleanupDueAt?: T;
+  stagingCleanupAttempts?: T;
   updatedAt?: T;
   createdAt?: T;
 }

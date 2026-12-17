@@ -18,6 +18,8 @@ export function siteNextConfig(options: MtnNextOptions = {}) {
         withMtnCMS(
             {
                 agentRules: false,
+                // Don't write upgrade reminders into AGENTS.md on dev/build.
+                experimental: { agentUpgrade: false },
                 // A self-contained server in .next/standalone that any Node
                 // host can run.
                 output: "standalone",

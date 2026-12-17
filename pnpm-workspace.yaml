@@ -1,21 +1,40 @@
 # Trusted packages allowed to run install/build scripts (pnpm blocks these by
 # default). sharp resizes uploaded images; esbuild is used by tsx.
 allowBuilds:
-    "@parcel/watcher": true
-    esbuild: true
-    sharp: true
-    unrs-resolver: true
+  "@parcel/watcher": true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
 
 # Newly released versions pnpm would otherwise wait a day for: MtnCMS's own
 # package, so a release can be installed as soon as it's out.
 minimumReleaseAgeExclude:
-    - "@mtncms/core"
+  - "@mtncms/core"
+  - '@payloadcms/db-postgres@4.0.0-beta.15'
+  - '@payloadcms/drizzle@4.0.0-beta.15'
+  - '@payloadcms/graphql@4.0.0-beta.15'
+  - '@payloadcms/live-preview-react@4.0.0-beta.15'
+  - '@payloadcms/live-preview@4.0.0-beta.15'
+  - '@payloadcms/next@4.0.0-beta.15'
+  - '@payloadcms/plugin-cloud-storage@4.0.0-beta.15'
+  - '@payloadcms/plugin-redirects@4.0.0-beta.15'
+  - '@payloadcms/plugin-seo@4.0.0-beta.15'
+  - '@payloadcms/richtext-lexical@4.0.0-beta.15'
+  - '@payloadcms/storage-s3@4.0.0-beta.15'
+  - '@payloadcms/transformer-sharp@4.0.0-beta.15'
+  - '@payloadcms/translations@4.0.0-beta.15'
+  - '@payloadcms/ui@4.0.0-beta.15'
+  - payload@4.0.0-beta.15
 
 # Patched versions of transitive dependencies with security advisories,
 # until the packages that bring them in update.
 overrides:
-    "dompurify@<3.4.16": "^3.4.16"
-    # One copy of the OpenTelemetry API, which keeps its state in a global
-    # that a newer minor version won't share: 1.9, which @vercel/otel's
-    # SDK packages take, where @opentelemetry/api-logs would bring 1.10.
-    "@opentelemetry/api": "~1.9.0"
+  "dompurify@<3.4.16": "^3.4.16"
+  # One copy of the OpenTelemetry API, which keeps its state in a global
+  # that a newer minor version won't share: 1.9, which @vercel/otel's
+  # SDK packages take, where @opentelemetry/api-logs would bring 1.10.
+  "@opentelemetry/api": "~1.9.0"
+  # One copy of Sharp, Next.js's (for next/image), which Payload's
+  # transformer pins a patch release behind: two would load two libvips
+  # builds into one process. Remove once they agree.
+  "@payloadcms/transformer-sharp>sharp": "0.35.6"
